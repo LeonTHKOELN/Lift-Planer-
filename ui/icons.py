@@ -84,6 +84,17 @@ def _akku(im_geraet=False):
             f'rx="1" fill="{W}"/><rect x="25" y="38" width="14" height="4" rx="1" fill="{W}" opacity=".45"/>')
 
 
+def _rueckenakku():
+    """Rückentragbarer Akku: orange Gehäuse, heller Rücken, dunkler Griff mit Anzeige."""
+    return (f'<path d="M14 14h36l4 8v34H14z" fill="{L}"/>'
+            f'<path d="M18 14h32l4 8v34H18z" fill="{O}"/>'
+            f'<path d="M26 6h16l4 12H22z" fill="{D}"/><rect x="29" y="9" width="10" height="5" rx="1" fill="{L}"/>'
+            f'<rect x="27" y="20" width="16" height="7" rx="1" fill="{D}"/>'
+            + "".join(f'<rect x="{29 + i * 2.6}" y="22.5" width="1.8" height="2" fill="{W}"/>' for i in range(5))
+            + f'<path d="M22 30l6 16M48 30l-6 16" stroke="{D}" stroke-width="1.5" opacity=".25"/>'
+            f'<rect x="14" y="52" width="40" height="4" fill="{L}"/>')
+
+
 def _powerstation():
     return (f'<rect x="8" y="18" width="48" height="36" rx="5" fill="{D}"/>'
             f'<path d="M20 18v-6h24v6" stroke="{G}" stroke-width="4" fill="none"/>'
@@ -279,6 +290,7 @@ ICONS = {
     "rueckentragbarer_freischneider_fr_410_c_": _fr410(),
     "akku_ap_300_0_pc": _akku(),
     "akku_ap_300_im_geraet": _akku(im_geraet=True),
+    "akku_ar_3000_l": _rueckenakku(),
     "powerstation_stihl_ps_3000": _powerstation(),
     "ladegeraet_al_301": _lader(),
     "gemisch_motomix_im_kombi_kanister_l": _kanister(tropfen=True),

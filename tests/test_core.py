@@ -21,7 +21,7 @@ def _flug(modus="hoch", hoch=(), runter=(), beh="flex", tag=1):
 
 
 def test_katalog_und_vorlagen():
-    assert len(KAT) == 37
+    assert len(KAT) == 38
     vl = katalog.load_vorlagen()
     assert [v["id"] for v in vl] == ["S1", "S2", "S3", "S4", "S5"]
     s1 = sum(KAT[x["artikel"]]["gewicht_kg"] * x["menge"] for x in vl[0]["positionen"])
