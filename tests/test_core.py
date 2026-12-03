@@ -110,3 +110,19 @@ def test_packen_nur_verfuegbare_behaelter():
     mit = flm.packen(pos, P, ["grund", "kassette", "netz"])
     behs = {x["behaelter"] for x in mit}
     assert "netz" in behs and "kassette" in behs
+
+
+def test_sichtflug():
+    from core import sicht
+    prof = _prof()  # gerader Hang, 0,7 km
+    assert sicht.pruefen(prof, P)["status"] == "ok"
+    berg = dict(prof, terrain=[t + (80 if i == len(prof["terrain"]) // 2 else 0) for i, t in enumerate(prof["terrain"])])
+    assert sicht.pruefen(berg, P)["status"] == "verdeckt"
+    assert sicht.pruefen(prof, dict(P, **{"sicht.max_km": 0.3}))["status"] == "weit"
+
+
+def test_dunkel_nicht_im_flugfenster():
+    from core import wetter
+    std = [{"stunde": h, "wind_hoehe": 3, "boe": 4, "wind10": 3, "regen_mm": 0, "regen_pct": 0, "temp": 5,
+            "code": 0, "hell": max(0.0, min(h + 1, 16.6) - max(h, 7.9))} for h in range(6, 21)]
+    assert wetter.flugfenster(std, P) == [(8, 17)]

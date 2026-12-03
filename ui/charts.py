@@ -6,11 +6,12 @@ from core.fmt import de
 from ui.theme import FONT, GREY_100, GREY_200, GREY_400, GREY_600, GREY_900, INK, ORANGE
 
 
-def profile_chart(P):
+def profile_chart(P, sichtlinie=None):
+    """Flugprofil. sichtlinie: Höhen der Sichtlinie Pilot → Drohne (ersetzt die gestrichelte Direktlinie)."""
     clear, ceiling = P["clear"], P["ceiling"]
     df = pd.DataFrame({
         "km": [d / 1000 for d in P["ds"]], "terrain": P["terrain"], "path": P["path"],
-        "direct": P["direct"],
+        "direct": sichtlinie if sichtlinie is not None else P["direct"],
         "lo": [t + clear for t in P["terrain"]], "hi": [t + ceiling for t in P["terrain"]],
     })
     df["Distanz"] = df["km"].apply(lambda v: f"{de(v, 2)} km")
@@ -22,7 +23,7 @@ def profile_chart(P):
     ys = alt.Scale(domain=[ymin, ymax], nice=False, zero=False)
     x = alt.X("km:Q", title="Distanz (km)", scale=alt.Scale(nice=False),
               axis=alt.Axis(grid=False, tickCount=8,
-                            labelExpr="replace(format(datum.value, '.1f'), '.', ',')"))
+                            labelExpr="replace(format(datum.value, '.2f'), '.', ',')"))
     base = alt.Chart(df).encode(x=x)
     hover = alt.selection_point(fields=["km"], nearest=True, on="mouseover", empty=False, clear="mouseout")
     layers = [

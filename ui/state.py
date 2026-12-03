@@ -13,7 +13,7 @@ import uuid
 import streamlit as st
 
 from core import fluege as flm
-from core import akku, geo, hoehe, katalog, kosten, profil, wetter
+from core import akku, geo, hoehe, katalog, kosten, profil, sicht, wetter
 from core import params as registry
 from core.fmt import de
 
@@ -296,6 +296,7 @@ def result():
     kg_hoch = sum(f["richtung"]["hoch"]["ladung"] for f in fl)
     kg_runter = sum(f["richtung"]["runter"]["ladung"] for f in fl)
     return {"P": prof, "p": p, "job": j, "fl": fl, "akku": ak, "kosten": ko, "kg_hoch": kg_hoch,
+            "sicht": sicht.pruefen(prof, p),
             "kg_runter": kg_runter, "usecase": "Forst", "has_dg": any(f["gefahrgut"] for f in fl),
             "fehler": [f["nr"] for f in fl if f["fehler"]],
             "traces": [prof["trace"], tr_fl, ak["trace"], ko["trace"]]}

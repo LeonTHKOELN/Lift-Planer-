@@ -7,7 +7,7 @@ Böen gibt es nur in 10 m Höhe. Die Ampel ist eine Planungshilfe, die Entscheid
 import requests
 
 # Bei jeder Änderung am Datenformat erhöhen: macht zwischengespeicherte Vorhersagen ungültig
-FORMAT_VERSION = 2
+FORMAT_VERSION = 3
 TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 WMO = {  # Wettercode → (Symbol, Text)
     0: ("☀️", "klar"), 1: ("🌤️", "überwiegend klar"), 2: ("⛅", "teilweise bewölkt"), 3: ("☁️", "bedeckt"),
@@ -21,7 +21,8 @@ WMO = {  # Wettercode → (Symbol, Text)
     99: ("⛈️", "Gewitter mit Hagel"),
 }
 DAILY = ["weather_code", "temperature_2m_max", "temperature_2m_min", "precipitation_sum",
-         "precipitation_probability_max", "wind_speed_10m_max", "wind_gusts_10m_max", "sunshine_duration"]
+         "precipitation_probability_max", "wind_speed_10m_max", "wind_gusts_10m_max", "sunshine_duration",
+         "sunrise", "sunset"]
 HOURLY = ["wind_speed_80m", "wind_speed_120m", "wind_gusts_10m", "wind_speed_10m", "precipitation",
           "precipitation_probability", "temperature_2m", "weather_code"]
 HOEHENWIND = ["wind_speed_80m", "wind_speed_120m"]
@@ -61,12 +62,29 @@ def fetch(lat, lon, hoehe_m=None, tage=16, arbeitszeit=(7, 19)):
             arr = d.get(k)
             return arr[i] if arr and i < len(arr) else None
         sonne = g("sunshine_duration")
+        auf, unter = _uhr(g("sunrise")), _uhr(g("sunset"))
+        for x in stunden.get(tag, []):  # Anteil der Stunde zwischen Sonnenauf- und -untergang
+            x["hell"] = (max(0.0, min(x["stunde"] + 1, unter) - max(x["stunde"], auf))
+                         if auf is not None and unter is not None else None)
         out.append({"datum": tag, "code": g("weather_code"), "tmax": g("temperature_2m_max"),
                     "tmin": g("temperature_2m_min"), "regen_mm": g("precipitation_sum"),
                     "regen_pct": g("precipitation_probability_max"), "wind10": g("wind_speed_10m_max"),
                     "boe": g("wind_gusts_10m_max"), "wind_hoehe": hoehenwind.get(tag),
-                    "sonne_h": sonne / 3600 if sonne is not None else None, "stunden": stunden.get(tag, [])})
+                    "sonne_h": sonne / 3600 if sonne is not None else None, "stunden": stunden.get(tag, []),
+                    "aufgang": (g("sunrise") or "")[11:16] or None, "untergang": (g("sunset") or "")[11:16] or None})
     return out, js.get("elevation")
+
+
+def _uhr(iso):
+    """'2026-12-03T07:52' → 7,87 (Stunden als Dezimalzahl)."""
+    if not iso or len(iso) < 16:
+        return None
+    return int(iso[11:13]) + int(iso[14:16]) / 60
+
+
+def dunkel(h):
+    """Stunde gilt als dunkel, wenn weniger als die Hälfte zwischen Sonnenauf- und -untergang liegt."""
+    return h.get("hell") is not None and h["hell"] < 0.5
 
 
 def flugampel(t, p):
@@ -113,10 +131,10 @@ def stunden_ampel(h, p):
 
 
 def flugfenster(stunden, p, von=6, bis=20):
-    """Zusammenhängende Zeitfenster ohne rote Stunden im Arbeitszeitraum, z. B. [(7, 13), (16, 19)]."""
+    """Zusammenhängende Zeitfenster ohne rote und ohne dunkle Stunden, z. B. [(8, 13), (15, 17)]."""
     fenster, start = [], None
     for h in sorted((x for x in stunden if von <= x["stunde"] <= bis), key=lambda x: x["stunde"]):
-        ok = stunden_ampel(h, p) != "rot"
+        ok = stunden_ampel(h, p) != "rot" and not dunkel(h)
         if ok and start is None:
             start = h["stunde"]
         if not ok and start is not None:
