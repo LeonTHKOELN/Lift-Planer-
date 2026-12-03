@@ -175,6 +175,14 @@ def _erstehilfe():
             f'<path d="M28 28h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="{W}"/>')
 
 
+def _helm():
+    return (f'<path d="M10 40a22 22 0 0 1 44 0z" fill="{O}"/><path d="M6 40h52v5H6z" fill="{D}"/>'
+            f'<path d="M32 18v22M22 22l4 18M42 22l-4 18" stroke="{W}" stroke-width="2" opacity=".5"/>'
+            f'<path d="M12 45v8a4 4 0 0 0 8 0v-8M44 45v8a4 4 0 0 0 8 0v-8" fill="{D}"/>'
+            f'<path d="M20 47h24v10H20z" fill="none" stroke="{G}" stroke-width="1.6"/>'
+            f'<path d="M24 47v10M28 47v10M32 47v10M36 47v10M40 47v10" stroke="{G}" stroke-width="1"/>')
+
+
 def _verpflegung():
     return (f'<path d="M14 18h10v6l3 4v26H11V28l3-4z" fill="{B}"/><rect x="15" y="12" width="8" height="6" rx="1" '
             f'fill="{D}"/><rect x="13" y="34" width="12" height="10" fill="{W}" opacity=".45"/>'
@@ -225,6 +233,7 @@ ICONS = {
     "ersatz_schneidwerkzeug": _blatt(),
     "bohrschnecke_150_695_mm": _schnecke(32, 6, 60, 12),
     "schneidwerkzeug_und_schutz_fr_410": _blatt(schutz=True),
+    "schutzhelm": _helm(),
     "erste_hilfe_set": _erstehilfe(),
     "wasser_und_verpflegung": _verpflegung(),
     # Behälter
