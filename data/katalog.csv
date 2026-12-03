@@ -26,7 +26,7 @@ rundfeilen_zusaetzlich,Werkzeug und Zubehör,Rundfeilen zusätzlich,Stk,0.03,,,,
 schneidgarnitur,Werkzeug und Zubehör,Schneidgarnitur (Schiene + Kette),Stk,0.85,,,,,Schätzung (Q10),"Schätzung: MS 261 System − Motoreinheit = 0,9 kg, 40-cm-Schiene ca. 0,1 kg leichter"
 ersatzkette,Werkzeug und Zubehör,Ersatzkette (40 cm),Stk,0.23,,,,,Schätzung (Q45),"Schätzung: wie .325""-Kette 40 cm"
 ersatz_schneidwerkzeug,Werkzeug und Zubehör,Ersatz-Schneidwerkzeug (Kreissägeblatt 225 mm),Stk,0.4,,,,,Schätzung,"Schätzung: Stahlscheibe Ø 225 × ca. 1,5 mm"
-bohrschnecke_150_695_mm,Werkzeug und Zubehör,Bohrschnecke Ø 150 × 695 mm,Stk,3.5,,,,,Schätzung,"Schätzung 3–4 kg; kein Herstellerwert – unsicherste Position, wiegen"
+bohrschnecke_150_695_mm,Werkzeug und Zubehör,Bohrschnecke Ø 150 × 695 mm,Stk,3.5,,,695,,Schätzung,"Schätzung 3–4 kg; kein Herstellerwert – unsicherste Position, wiegen"
 schneidwerkzeug_und_schutz_fr_410,Werkzeug und Zubehör,Schneidwerkzeug und Schutz FR 410,Stk,0.8,,,,,Schätzung,Schätzung: Mähmesser + Schutzhaube; kein Herstellerwert
 schutzhelm,Sicherheit und Verpflegung,Schutzhelm mit Gehör- und Gesichtsschutz,Stk,0.6,,,,,"Schätzung, durch Wiegen bestätigen","Ergänzt, nicht in der Tabelle Transportszenarien"
 gehoerschutz,Sicherheit und Verpflegung,Kapselgehörschutz,Stk,0.25,,,,,"Schätzung, durch Wiegen bestätigen","Ergänzt, nicht in der Tabelle Transportszenarien"

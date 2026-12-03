@@ -16,8 +16,9 @@ R = state.result()
 p = R["p"]
 KAT = state.KATALOG
 BEH = [b for b in flm.BEHAELTER if b != "ohne"]
-BEH_INFO = {"grund": "Standard für Geräte und Werkzeug", "kassette": "Für lose Ersatzakkus (Kl. 9)",
-            "ring": "Mehr Innenhöhe, z. B. Rückengeräte", "netz": "Für Langgut, das nicht in die Box passt"}
+BEH_INFO = {"flex": "Standard für Geräte und Werkzeug", "gefahrgut": "Für lose Akkus (Kl. 9)",
+            "bigbag60": "Leicht, Teile bis 60 cm", "bigbag90": "Leicht, Teile bis 90 cm",
+            "netz": "Für Langgut, z. B. Freischneider und Bläser"}
 
 
 def menge_txt(n):
@@ -39,7 +40,7 @@ def karte(a, key):
         st.markdown(geraete.bild(a["id"], a["kategorie"], 118), unsafe_allow_html=True)
         gg = (f"<span class='sh-gg'>{katalog.GG_TEXT[a['gefahrgut']]}</span>" if a["gefahrgut"] else "")
         lang = (f"<span class='sh-gg' style='background:#EFEDEA;color:#1A1A1A'>Langgut {de(a['laenge_mm'])} mm</span>"
-                if a["laenge_mm"] and a["laenge_mm"] > p["box.innenlaenge_mm"] else "")
+                if a["laenge_mm"] and a["laenge_mm"] > flm.maxlaenge("flex", p) else "")
         st.markdown(f"<div class='sh-name'>{html.escape(a['name'])}</div>"
                     f"<div class='sh-kg'>{de(a['gewicht_kg'], 2)} kg <span>je {a['einheit']}</span></div>"
                     f"<div class='sh-tags'>{gg}{lang}&nbsp;</div>", unsafe_allow_html=True)
@@ -162,7 +163,7 @@ with rechts:
                     + (f"<div class='sh-sum'><span>nur runter</span><b>{de(kg_r, 1)} kg</b></div>" if kg_r else "")
                     + f"<div class='sh-sum'><span>davon Gefahrgut</span><b>{de(gg, 1)} kg</b></div>"
                     f"<div class='sh-sum'><span>Behälter</span><b>"
-                    f"{', '.join(flm.BEHAELTER[b][0].replace('Grundbox mit ', '') for b in S.behaelter_ok) or 'keine'}"
+                    f"{', '.join(flm.BEHAELTER[b][0] for b in S.behaelter_ok) or 'keine'}"
                     f"</b></div>", unsafe_allow_html=True)
         S.sh_rueck = S.rueck
         st.toggle("Am Ende alles wieder runterfliegen", key="sh_rueck", on_change=rueck)

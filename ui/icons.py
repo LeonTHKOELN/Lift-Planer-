@@ -223,10 +223,41 @@ def _verpflegung():
             f'<path d="M32 34h26l-3 20H35z" fill="{O}"/><path d="M34 34c0-8 22-8 22 0" fill="{L}"/>')
 
 
-def _box(extra="", hoehe=26):
-    y = 50 - hoehe
-    return (f'<path d="M8 {y}h48l-4 {hoehe}H12z" fill="{O}"/><rect x="6" y="{y - 6}" width="52" height="7" rx="2" '
-            f'fill="{D}"/><path d="M24 {y + 8}h16" stroke="{W}" stroke-width="3" stroke-linecap="round"/>' + extra)
+def _flexbox():
+    """Orange Transporttasche mit dunklen Gurten und Anschlaggeschirr (vgl. Team-Rendering)."""
+    return (f'<path d="M32 6v4" stroke="{G}" stroke-width="2.5"/><circle cx="32" cy="12" r="3" fill="none" '
+            f'stroke="{G}" stroke-width="2.5"/>'
+            f'<path d="M30 14L12 30M34 14l18 16" stroke="{O}" stroke-width="3.5" stroke-linecap="round"/>'
+            f'<rect x="4" y="30" width="56" height="24" rx="7" fill="{O}"/>'
+            f'<rect x="4" y="46" width="56" height="8" rx="4" fill="{D}"/>'
+            f'<path d="M4 37h56" stroke="{D}" stroke-width="2.5"/>'
+            f'<path d="M16 30v24M48 30v24" stroke="{D}" stroke-width="4"/>'
+            f'<rect x="29" y="36" width="6" height="7" rx="1" fill="{G}"/>')
+
+
+def _gefahrgutbox():
+    """Orange Hartschalenbox, Deckel offen, Akkus in Schaumeinlage (vgl. Team-Rendering)."""
+    akkus = "".join(f'<rect x="{x}" y="{y}" width="11" height="6" rx="1" fill="{D}"/>'
+                    f'<rect x="{x + 1.5}" y="{y + 1.5}" width="3" height="2" fill="{O}"/>'
+                    for x, y in ((16, 33), (29, 33), (42, 33), (16, 41), (29, 41)))
+    return (f'<path d="M10 8h44l-4 14H14z" fill="{O}"/><rect x="18" y="11" width="12" height="5" rx="1" fill="{W}"/>'
+            f'<circle cx="44" cy="14" r="2.5" fill="{D}"/>'
+            f'<rect x="6" y="24" width="52" height="32" rx="3" fill="{O}"/>'
+            f'<rect x="12" y="29" width="40" height="22" rx="2" fill="{L}"/>{akkus}'
+            f'<rect x="8" y="48" width="9" height="6" rx="1" fill="{W}"/>'
+            f'<path d="M9 50h7M9 52h5" stroke="{D}" stroke-width="1"/>')
+
+
+def _bigbag(gross=False):
+    k = 1.0 if gross else 0.78
+    w, h = 44 * k, 38 * k
+    x, y = 32 - w / 2, 58 - h
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{L}" stroke="{G}" stroke-width="1.5"/>'
+            f'<path d="M{x + 2} {y + h / 3}H{x + w - 2}M{x + 2} {y + 2 * h / 3}H{x + w - 2}" stroke="{W}" '
+            f'stroke-width="1.5"/>'
+            f'<path d="M{x + 4} {y}c0-8 8-8 8 0M{x + w - 12} {y}c0-8 8-8 8 0" fill="none" stroke="{O}" '
+            f'stroke-width="3.5"/>'
+            f'<path d="M{x} {y + 6}h{w}" stroke="{O}" stroke-width="2.5"/>')
 
 
 def _netz():
@@ -276,10 +307,10 @@ ICONS = {
     "erste_hilfe_set": _erstehilfe(),
     "wasser_und_verpflegung": _verpflegung(),
     # Behälter
-    "box_grund": _box(),
-    "box_kassette": _box("".join(f'<rect x="{x}" y="34" width="7" height="12" rx="1.5" fill="{D}"/>'
-                                 for x in (17, 28.5, 40))),
-    "box_ring": _box(f'<path d="M10 32h44" stroke="{D}" stroke-width="2.5"/>', hoehe=32),
+    "box_flex": _flexbox(),
+    "box_gefahrgut": _gefahrgutbox(),
+    "box_bigbag60": _bigbag(),
+    "box_bigbag90": _bigbag(gross=True),
     "box_netz": _netz(),
 }
 

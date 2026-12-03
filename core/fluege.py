@@ -13,9 +13,23 @@ from .trace import Trace
 
 MODI = {"hoch": "Hin beladen · Rück leer", "runter": "Hin leer · Rück beladen", "beide": "Hin und Rück beladen"}
 RICHTUNGEN = {"hoch": "Hinflug (hoch)", "runter": "Rückflug (runter)"}
-BEHAELTER = {"grund": ("Grundbox", "box.grund_kg"), "kassette": ("Grundbox mit Akku-Kassette", "box.kassette_kg"),
-             "ring": ("Grundbox mit 3. Aufsatzring", "box.ring_kg"), "netz": ("Lastnetz (Langgut)", "box.netz_kg"),
-             "ohne": ("ohne Behälter", None)}
+# Schlüssel → (Name, Parameter Eigengewicht, maximale Teilelänge: Parameter, feste mm oder None = unbegrenzt)
+BEHAELTER = {
+    "flex": ("Flexible Transportbox", "box.flex_kg", "box.flex_laenge_mm"),
+    "gefahrgut": ("Gefahrgutbox (Akkus)", "box.gefahrgut_kg", "box.gefahrgut_laenge_mm"),
+    "bigbag60": ("Big Bag 60 × 60 × 60 cm", "box.bigbag60_kg", 600),
+    "bigbag90": ("Big Bag 90 × 90 × 90 cm", "box.bigbag90_kg", 900),
+    "netz": ("Lastennetz 2 × 2 m", "box.netz_kg", None),
+    "ohne": ("ohne Behälter", None, None),
+}
+ALT = {"grund": "flex", "ring": "flex", "kassette": "gefahrgut"}  # Schlüssel früherer Versionen
+
+
+def maxlaenge(behaelter, p):
+    m = BEHAELTER[behaelter][2]
+    if m is None:
+        return math.inf
+    return float(p[m]) if isinstance(m, str) else float(m)
 
 
 def richtungen(modus):
@@ -49,13 +63,13 @@ def pruefen(last, p):
     if "3" in ggs and "9L" in ggs:
         out.append(("warnung", "Kraftstoff (Kl. 3) und lose Akkus (Kl. 9) im selben Flug. "
                                "Laut Tabelle getrennt transportieren"))
-    if last["behaelter"] != "netz":
-        lang = [x["name"] for x in pos if x["laenge_mm"] and x["laenge_mm"] > p["box.innenlaenge_mm"]]
-        if lang:
-            out.append(("warnung", f"Passt nicht in die Box (länger als {de(p['box.innenlaenge_mm'])} mm): "
-                                   + ", ".join(lang) + ". Lastnetz wählen"))
-    if "9L" in ggs and last["behaelter"] not in ("kassette", "netz", "ohne"):
-        out.append(("warnung", "Lose Akkus an Bord: Grundbox mit Akku-Kassette vorgesehen"))
+    grenze = maxlaenge(last["behaelter"], p)
+    lang = [x["name"] for x in pos if x["laenge_mm"] and x["laenge_mm"] > grenze]
+    if lang:
+        out.append(("warnung", f"Passt nicht in den Behälter (länger als {de(grenze)} mm): "
+                               + ", ".join(lang) + ". Lastennetz wählen"))
+    if "9L" in ggs and last["behaelter"] != "gefahrgut":
+        out.append(("warnung", "Lose Akkus an Bord: Gefahrgutbox vorgesehen"))
     return out
 
 
@@ -113,46 +127,43 @@ def _bloecke(positionen, cap):
     return out
 
 
-def _typ(lang, kl, aktuell, erlaubt):
-    """Behälter für einen Ladeblock aus den verfügbaren Behältern wählen."""
-    def ok(b):
-        return b in erlaubt
-    if lang or aktuell == "netz":
-        return "netz" if ok("netz") else (aktuell or _standard(erlaubt))
-    if kl == "9L" and ok("kassette"):
-        return "kassette"
-    return aktuell or _standard(erlaubt)
+REIHENFOLGE = ("flex", "bigbag60", "bigbag90", "netz", "gefahrgut")
 
 
-def _standard(erlaubt):
-    return next((b for b in ("grund", "ring", "kassette", "netz") if b in erlaubt), "ohne")
+def _wahl(laenge, akkus, erlaubt, p):
+    """Ersten verfügbaren Behälter wählen, in den das längste Teil passt; lose Akkus bevorzugt in die Gefahrgutbox."""
+    reihe = (("gefahrgut",) if akkus else ()) + REIHENFOLGE
+    for b in reihe:
+        if b in erlaubt and maxlaenge(b, p) >= laenge:
+            return b
+    gross = [b for b in erlaubt if b in BEHAELTER and b != "ohne"]
+    return max(gross, key=lambda b: maxlaenge(b, p)) if gross else "ohne"
 
 
-def packen(positionen, p, erlaubt=("grund", "kassette", "ring", "netz")):
+def packen(positionen, p, erlaubt=("flex", "gefahrgut", "netz")):
     """Teilt eine Ladung auf Flüge auf (First Fit Decreasing). Kraftstoff (Kl. 3) und lose Akkus (Kl. 9) in
-    getrennte Flüge, Langgut ins Lastnetz, lose Akkus in die Akku-Kassette, sofern diese Behälter verfügbar sind.
-    Ergebnis: [{behaelter, positionen}]."""
-    erlaubt = tuple(erlaubt) or ("ohne",)
+    getrennte Flüge, lose Akkus in die Gefahrgutbox, lange Teile in einen Behälter, in den sie passen (sonst
+    Lastennetz), jeweils sofern verfügbar. Ergebnis: [{behaelter, positionen}]."""
+    erlaubt = tuple(b for b in erlaubt if b in BEHAELTER) or ("ohne",)
     cap = p["drohne.nutzlast_kg"]
     max_tara = max(tara(b, p) for b in erlaubt)
-    bins = []  # {behaelter, positionen, klasse}
+    bins = []  # {behaelter, positionen, klasse, laenge}
     for b in sorted(_bloecke(positionen, cap - max_tara), key=lambda x: -x["kg"] * x["menge"]):
-        lang = bool(b["laenge_mm"] and b["laenge_mm"] > p["box.innenlaenge_mm"])
+        laenge = b["laenge_mm"] or 0
         kl = "3" if b["gg"] == "3" else ("9L" if b["gg"] == "9L" else "")
         ziel = None
         for bn in bins:
             if kl and bn["klasse"] and kl != bn["klasse"]:
                 continue
-            beh = _typ(lang, kl or bn["klasse"], bn["behaelter"], erlaubt)
-            if beh == "kassette" and bn["behaelter"] not in ("kassette", "grund"):
-                beh = bn["behaelter"]
+            beh = _wahl(max(laenge, bn["laenge"]), "9L" in (kl, bn["klasse"]), erlaubt, p)
             if ladung(bn) + b["kg"] * b["menge"] + tara(beh, p) <= cap + 1e-9:
                 ziel, bn["behaelter"] = bn, beh
                 break
         if ziel is None:
-            ziel = {"behaelter": _typ(lang, kl, None, erlaubt), "positionen": [], "klasse": ""}
+            ziel = {"behaelter": _wahl(laenge, kl == "9L", erlaubt, p), "positionen": [], "klasse": "", "laenge": 0}
             bins.append(ziel)
         ziel["klasse"] = ziel["klasse"] or kl
+        ziel["laenge"] = max(ziel["laenge"], laenge)
         same = next((y for y in ziel["positionen"] if y["name"] == b["name"] and y["kg"] == b["kg"]), None)
         if same:
             same["menge"] += b["menge"]

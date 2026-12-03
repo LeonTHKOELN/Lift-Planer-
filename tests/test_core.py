@@ -15,7 +15,7 @@ def _prof():
     return profil.build_profile((47.0937, 9.9831), (47.1000, 9.9833), dist, pts, ds, step, t, "test", False, "", P)
 
 
-def _flug(modus="hoch", hoch=(), runter=(), beh="grund", tag=1):
+def _flug(modus="hoch", hoch=(), runter=(), beh="flex", tag=1):
     return {"id": "x", "tag": tag, "modus": modus, "hoch": {"behaelter": beh, "positionen": list(hoch)},
             "runter": {"behaelter": beh, "positionen": list(runter)}}
 
@@ -33,20 +33,20 @@ def test_katalog_und_vorlagen():
 
 def test_last_am_haken_und_grenze():
     ms = katalog.position(KAT["motorsaege_ms_261_c_m"], 1)
-    last = {"behaelter": "grund", "positionen": [ms]}
-    assert math.isclose(flm.am_haken(last, P), 5.8 + P["box.grund_kg"])
-    schwer = {"behaelter": "grund", "positionen": [katalog.freie_position("Sack", 66)]}
+    last = {"behaelter": "flex", "positionen": [ms]}
+    assert math.isclose(flm.am_haken(last, P), 5.8 + P["box.flex_kg"])
+    schwer = {"behaelter": "flex", "positionen": [katalog.freie_position("Sack", 66)]}
     assert any(s == "fehler" for s, _ in flm.pruefen(schwer, P))  # 66 + 5,04 > 70
 
 
 def test_gefahrgut_und_langgut_hinweise():
-    mix = {"behaelter": "kassette", "positionen": [katalog.position(KAT["motorsaege_ms_261_c_m"], 1),
+    mix = {"behaelter": "gefahrgut", "positionen": [katalog.position(KAT["motorsaege_ms_261_c_m"], 1),
                                                    katalog.position(KAT["akku_ap_300_0_pc"], 2)]}
     assert any("Kl. 3" in t for _, t in flm.pruefen(mix, P))
-    fs = {"behaelter": "grund", "positionen": [katalog.position(KAT["freischneider_fs_461_c_em"], 1)]}
-    assert any("Lastnetz" in t for _, t in flm.pruefen(fs, P))
+    fs = {"behaelter": "flex", "positionen": [katalog.position(KAT["freischneider_fs_461_c_em"], 1)]}
+    assert any("Lastennetz" in t for _, t in flm.pruefen(fs, P))
     fs["behaelter"] = "netz"
-    assert not any("Lastnetz" in t for _, t in flm.pruefen(fs, P))
+    assert not any("Lastennetz" in t for _, t in flm.pruefen(fs, P))
 
 
 def test_leerflug_und_bodenzeit():
@@ -105,11 +105,16 @@ def test_akkuwechsel():
 
 def test_packen_nur_verfuegbare_behaelter():
     pos = [katalog.position(KAT["freischneider_fs_461_c_em"], 1), katalog.position(KAT["akku_ap_300_0_pc"], 3)]
-    ohne_netz = flm.packen(pos, P, ["grund"])
-    assert all(x["behaelter"] == "grund" for x in ohne_netz)
-    mit = flm.packen(pos, P, ["grund", "kassette", "netz"])
+    ohne_netz = flm.packen(pos, P, ["flex"])
+    assert all(x["behaelter"] == "flex" for x in ohne_netz)
+    mit = flm.packen(pos, P, ["flex", "gefahrgut", "netz"])
     behs = {x["behaelter"] for x in mit}
-    assert "netz" in behs and "kassette" in behs
+    assert "netz" in behs and "gefahrgut" in behs
+    # 1.490-mm-Bläser passt nicht in Big Bag 90 → Netz; 695-mm-Schnecke passt in Big Bag 90
+    bl = flm.packen([katalog.position(KAT["rueckentragbarer_laubblaeser_br_800_c_e"], 1)], P, ["bigbag90", "netz"])
+    assert bl[0]["behaelter"] == "netz"
+    sn = flm.packen([katalog.position(KAT["bohrschnecke_150_695_mm"], 1)], P, ["bigbag60", "bigbag90", "netz"])
+    assert sn[0]["behaelter"] == "bigbag90"
 
 
 def test_sichtflug():

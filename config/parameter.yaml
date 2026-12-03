@@ -85,50 +85,20 @@ gruppen:
     kommentar: Last am Start anhängen und am Ziel lösen. Bisher 6 min je Flug mit einer beladenen Richtung
 - id: behaelter
   titel: Behälter
-  beschreibung: Eigengewicht der Transportbehälter. Zählt zur Last am Haken.
+  beschreibung: Eigengewicht der Transportbehälter (zählt zur Last am Haken) und längstes Teil, das hineinpasst.
   parameter:
-  - key: box.grund_kg
-    label: Grundbox
+  - key: box.flex_kg
+    label: Flexible Transportbox
     einheit: kg
-    wert: 5.04
+    wert: 5.0
     min: 0
-    max: 30
+    max: 50
     step: 0.1
     status: Annahme
-    quelle: Transportbox Sprint 5-6, Blatt Gewichtsschätzung Box
-    kommentar: Schätzung, durch Wiegen bestätigen
-  - key: box.kassette_kg
-    label: Grundbox mit Akku-Kassette
-    einheit: kg
-    wert: 7.59
-    min: 0
-    max: 30
-    step: 0.1
-    status: Annahme
-    quelle: Transportbox Sprint 5-6, Blatt Gewichtsschätzung Box
-    kommentar: Für lose Ersatzakkus (UN 3480)
-  - key: box.ring_kg
-    label: Grundbox mit 3. Aufsatzring
-    einheit: kg
-    wert: 5.64
-    min: 0
-    max: 30
-    step: 0.1
-    status: Annahme
-    quelle: Transportbox Sprint 5-6, Blatt Gewichtsschätzung Box
-    kommentar: Mehr Innenhöhe, z. B. für Rückengeräte
-  - key: box.netz_kg
-    label: Lastnetz für Langgut
-    einheit: kg
-    wert: 2.0
-    min: 0
-    max: 20
-    step: 0.1
-    status: Annahme
-    quelle: Platzhalter
-    kommentar: Für Teile, die nicht in die Box passen
-  - key: box.innenlaenge_mm
-    label: Innenlänge Box
+    quelle: Vorgabe Team
+    kommentar: Standardbehälter für Geräte und Werkzeug
+  - key: box.flex_laenge_mm
+    label: Flexible Transportbox, längstes Teil
     einheit: mm
     wert: 630
     typ: int
@@ -136,8 +106,59 @@ gruppen:
     max: 3000
     step: 10
     status: Annahme
-    quelle: Transportbox Sprint 5-6, Blatt Gewichtsschätzung Box
+    quelle: Platzhalter, Innenmaß messen
     kommentar: Längere Teile gelten als Langgut
+  - key: box.gefahrgut_kg
+    label: Gefahrgutbox
+    einheit: kg
+    wert: 4.6
+    min: 0
+    max: 50
+    step: 0.1
+    status: Annahme
+    quelle: Vorgabe Team
+    kommentar: Für lose Lithium-Akkus (Kl. 9, UN 3480)
+  - key: box.gefahrgut_laenge_mm
+    label: Gefahrgutbox, längstes Teil
+    einheit: mm
+    wert: 600
+    typ: int
+    min: 100
+    max: 3000
+    step: 10
+    status: Annahme
+    quelle: Platzhalter, Innenmaß messen
+    kommentar: ''
+  - key: box.bigbag60_kg
+    label: Big Bag 60 × 60 × 60 cm
+    einheit: kg
+    wert: 0.6
+    min: 0
+    max: 20
+    step: 0.1
+    status: Annahme
+    quelle: Vorgabe Team
+    kommentar: Teile bis 600 mm
+  - key: box.bigbag90_kg
+    label: Big Bag 90 × 90 × 90 cm
+    einheit: kg
+    wert: 1.0
+    min: 0
+    max: 20
+    step: 0.1
+    status: Annahme
+    quelle: Vorgabe Team
+    kommentar: Teile bis 900 mm
+  - key: box.netz_kg
+    label: Lastennetz 2 × 2 m
+    einheit: kg
+    wert: 2.0
+    min: 0
+    max: 20
+    step: 0.1
+    status: Annahme
+    quelle: Platzhalter, Gewicht wiegen
+    kommentar: Für Langgut, keine Längenbegrenzung
 - id: profil
   titel: Flugprofil
   beschreibung: Raster der Höhenabfrage und zulässiger Höhenkorridor über Grund.

@@ -84,8 +84,14 @@ def init():
     S.setdefault("pin_mode", "Landeplatz")
     S.setdefault("sel_standort", STANDORTE[0]["name"] if STANDORTE else None)
     if "warenkorb" not in S:
-        S.warenkorb, S.eigene, S.behaelter_ok, S.rueck = {}, [], ["grund", "kassette", "netz"], True
+        S.warenkorb, S.eigene, S.behaelter_ok, S.rueck = {}, [], ["flex", "gefahrgut", "netz"], True
         vorlage_laden("S1", ersetzen=True)
+    # Behälter-Schlüssel früherer Versionen umstellen (grund, ring → flex · kassette → gefahrgut)
+    S.behaelter_ok = list(dict.fromkeys(flm.ALT.get(b, b) for b in S.behaelter_ok if flm.ALT.get(b, b) in flm.BEHAELTER))
+    for f in S.fluege:
+        for d in ("hoch", "runter"):
+            b = flm.ALT.get(f[d]["behaelter"], f[d]["behaelter"])
+            f[d]["behaelter"] = b if b in flm.BEHAELTER else "flex"
     # Widget-Werte über Seitenwechsel erhalten (Streamlit löscht sonst Werte nicht angezeigter Widgets)
     for k in [k for k in S.keys() if str(k).startswith("w_")]:
         S[k] = S[k]
@@ -112,7 +118,7 @@ def standort_laden():
 # ---------------------------------------------------------------------------
 # Flugplan
 # ---------------------------------------------------------------------------
-def _leer(behaelter="grund"):
+def _leer(behaelter="flex"):
     return {"behaelter": behaelter, "positionen": []}
 
 
