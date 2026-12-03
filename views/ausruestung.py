@@ -16,9 +16,9 @@ R = state.result()
 p = R["p"]
 KAT = state.KATALOG
 BEH = [b for b in flm.BEHAELTER if b != "ohne"]
-BEH_INFO = {"flex": "Standard für Geräte und Werkzeug", "gefahrgut": "Für lose Akkus (Kl. 9)",
+BEH_INFO = {"flex": "Standard, auch für lange Geräte bis 2 m", "gefahrgut": "Für lose Akkus (Kl. 9)",
             "bigbag60": "Leicht, Teile bis 60 cm", "bigbag90": "Leicht, Teile bis 90 cm",
-            "netz": "Für Langgut, z. B. Freischneider und Bläser"}
+            "netz": "Für sperrige Lasten über 2 m"}
 
 
 def menge_txt(n):

@@ -43,7 +43,7 @@ def test_gefahrgut_und_langgut_hinweise():
     mix = {"behaelter": "gefahrgut", "positionen": [katalog.position(KAT["motorsaege_ms_261_c_m"], 1),
                                                    katalog.position(KAT["akku_ap_300_0_pc"], 2)]}
     assert any("Kl. 3" in t for _, t in flm.pruefen(mix, P))
-    fs = {"behaelter": "flex", "positionen": [katalog.position(KAT["freischneider_fs_461_c_em"], 1)]}
+    fs = {"behaelter": "bigbag90", "positionen": [katalog.position(KAT["freischneider_fs_461_c_em"], 1)]}
     assert any("Lastennetz" in t for _, t in flm.pruefen(fs, P))
     fs["behaelter"] = "netz"
     assert not any("Lastennetz" in t for _, t in flm.pruefen(fs, P))
@@ -109,7 +109,7 @@ def test_packen_nur_verfuegbare_behaelter():
     assert all(x["behaelter"] == "flex" for x in ohne_netz)
     mit = flm.packen(pos, P, ["flex", "gefahrgut", "netz"])
     behs = {x["behaelter"] for x in mit}
-    assert "netz" in behs and "gefahrgut" in behs
+    assert behs == {"flex", "gefahrgut"}  # Freischneider (1.851 mm) passt in die 2-m-Transportbox
     # 1.490-mm-Bläser passt nicht in Big Bag 90 → Netz; 695-mm-Schnecke passt in Big Bag 90
     bl = flm.packen([katalog.position(KAT["rueckentragbarer_laubblaeser_br_800_c_e"], 1)], P, ["bigbag90", "netz"])
     assert bl[0]["behaelter"] == "netz"

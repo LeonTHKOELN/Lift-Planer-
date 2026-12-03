@@ -15,7 +15,7 @@ MODI = {"hoch": "Hin beladen · Rück leer", "runter": "Hin leer · Rück belade
 RICHTUNGEN = {"hoch": "Hinflug (hoch)", "runter": "Rückflug (runter)"}
 # Schlüssel → (Name, Parameter Eigengewicht, maximale Teilelänge: Parameter, feste mm oder None = unbegrenzt)
 BEHAELTER = {
-    "flex": ("Flexible Transportbox", "box.flex_kg", "box.flex_laenge_mm"),
+    "flex": ("Flexible Transportbox 2,0 × 0,6 × 0,6 m", "box.flex_kg", "box.flex_laenge_mm"),
     "gefahrgut": ("Gefahrgutbox (Akkus)", "box.gefahrgut_kg", "box.gefahrgut_laenge_mm"),
     "bigbag60": ("Big Bag 60 × 60 × 60 cm", "box.bigbag60_kg", 600),
     "bigbag90": ("Big Bag 90 × 90 × 90 cm", "box.bigbag90_kg", 900),

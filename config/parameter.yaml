@@ -88,7 +88,7 @@ gruppen:
   beschreibung: Eigengewicht der Transportbehälter (zählt zur Last am Haken) und längstes Teil, das hineinpasst.
   parameter:
   - key: box.flex_kg
-    label: Flexible Transportbox
+    label: Flexible Transportbox (bis 2.000 × 600 × 600 mm)
     einheit: kg
     wert: 5.0
     min: 0
@@ -100,14 +100,14 @@ gruppen:
   - key: box.flex_laenge_mm
     label: Flexible Transportbox, längstes Teil
     einheit: mm
-    wert: 630
+    wert: 2000
     typ: int
     min: 100
     max: 3000
     step: 10
     status: Annahme
-    quelle: Platzhalter, Innenmaß messen
-    kommentar: Längere Teile gelten als Langgut
+    quelle: Vorgabe Team (bis 2.000 × 600 × 600 mm)
+    kommentar: Auch Freischneider und Rückengeräte passen hinein
   - key: box.gefahrgut_kg
     label: Gefahrgutbox
     einheit: kg
