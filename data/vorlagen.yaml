@@ -40,7 +40,7 @@ vorlagen:
     bemerkung: ''
   - artikel: rundfeilen_zusaetzlich
     menge: 2
-    bemerkung: 'Schätzung: Stahl Ø 4,8 × 200 mm ≈ 30 g'
+    bemerkung: 'Schätzung: Stahl Ø 0,48 × 20 cm ≈ 30 g'
   - artikel: erste_hilfe_set
     menge: 1
     bemerkung: 'Schätzung: Verbandtaschen 0,17–0,39 kg, Zuschlag für Rettungsdecke'
@@ -61,7 +61,7 @@ vorlagen:
     bemerkung: 'Ersatzakkus = UN 3480: max. 30 % Ladung (Q33), nicht mit Kl. 3 in einer Box; 3 je Säge'
   - artikel: powerstation_stihl_ps_3000
     menge: 1
-    bemerkung: '420 × 210 × 420 mm: passt nur stehend, Innenhöhe ≥ 420 mm (Wanne + 2 Ringe). Einstufung bei STIHL klären; bei 30 % Ladung nur
+    bemerkung: '42 × 21 × 42 cm: passt nur stehend, Innenhöhe ≥ 42 cm (Wanne + 2 Ringe). Einstufung bei STIHL klären; bei 30 % Ladung nur
       ca. 620 Wh ≈ 1–2 Akkuladungen'
   - artikel: ladegeraet_al_301
     menge: 1
@@ -83,7 +83,7 @@ vorlagen:
     bemerkung: ''
   - artikel: rundfeilen_zusaetzlich
     menge: 2
-    bemerkung: 'Schätzung: Stahl Ø 4,8 × 200 mm ≈ 30 g'
+    bemerkung: 'Schätzung: Stahl Ø 0,48 × 20 cm ≈ 30 g'
   - artikel: erste_hilfe_set
     menge: 1
     bemerkung: 'Schätzung: Verbandtaschen 0,17–0,39 kg, Zuschlag für Rettungsdecke'
@@ -110,7 +110,7 @@ vorlagen:
     bemerkung: ''
   - artikel: ersatz_schneidwerkzeug
     menge: 2
-    bemerkung: 'Schätzung: Stahlscheibe Ø 225 × ca. 1,5 mm'
+    bemerkung: 'Schätzung: Stahlscheibe Ø 225 × ca. 0,15 cm'
   - artikel: stihl_schaerfset
     menge: 1
     bemerkung: ''
@@ -131,7 +131,7 @@ vorlagen:
     bemerkung: Schätzung 3–4 kg; kein Herstellerwert – unsicherste Position, wiegen
   - artikel: akku_trennschleifer_tsa_230
     menge: 1
-    bemerkung: Trennen von Stahl/Ankern; Alternative TSA 300 (110 mm Schnitttiefe) – Gewicht nicht gesichert
+    bemerkung: Trennen von Stahl/Ankern; Alternative TSA 300 (11 cm Schnitttiefe) – Gewicht nicht gesichert
   - artikel: akku_ap_300_im_geraet
     menge: 1
     bemerkung: 'Ersatzakkus (UN 3480) NICHT in diese Box: Benzin (Kl. 3) an Bord'
@@ -164,13 +164,13 @@ vorlagen:
   positionen:
   - artikel: rueckentragbarer_laubblaeser_br_800_c_e
     menge: 1
-    bemerkung: Rückeneinheit 565 × 565 × 380 mm (H × B × T), mit Rohr 1.490 mm; Blasrohr abnehmbar? → Köcher
+    bemerkung: Rückeneinheit 56,5 × 56,5 × 38 cm (H × B × T), mit Rohr 149 cm; Blasrohr abnehmbar? → Köcher
   - artikel: kraftstoff_im_tank_br_800_l
     menge: 2
     bemerkung: Tank 2 l, voll betankt
   - artikel: rueckentragbarer_freischneider_fr_410_c_
     menge: 1
-    bemerkung: Rückeneinheit 565 × 265 × 500 mm, Länge 1.900 mm [Q52]; Händlerangabe 2.800 mm [Q38] – Messweise mit STIHL klären
+    bemerkung: Rückeneinheit 56,5 × 26,5 × 50 cm, Länge 190 cm [Q52]; Händlerangabe 280 cm [Q38] – Messweise mit STIHL klären
   - artikel: kraftstoff_im_tank_fr_410_l
     menge: 0.75
     bemerkung: Tank 0,75 l

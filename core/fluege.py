@@ -13,13 +13,13 @@ from .trace import Trace
 
 MODI = {"hoch": "Hin beladen · Rück leer", "runter": "Hin leer · Rück beladen", "beide": "Hin und Rück beladen"}
 RICHTUNGEN = {"hoch": "Hinflug (hoch)", "runter": "Rückflug (runter)"}
-# Schlüssel → (Name, Parameter Eigengewicht, maximale Teilelänge: Parameter, feste mm oder None = unbegrenzt)
+# Schlüssel → (Name, Parameter Eigengewicht, maximale Teilelänge in cm: Parameter, feste Zahl oder None = unbegrenzt)
 BEHAELTER = {
-    "flex": ("Flexible Transportbox 2,0 × 0,6 × 0,6 m", "box.flex_kg", "box.flex_laenge_mm"),
-    "gefahrgut": ("Gefahrgutbox (Akkus)", "box.gefahrgut_kg", "box.gefahrgut_laenge_mm"),
-    "bigbag60": ("Big Bag 60 × 60 × 60 cm", "box.bigbag60_kg", 600),
-    "bigbag90": ("Big Bag 90 × 90 × 90 cm", "box.bigbag90_kg", 900),
-    "netz": ("Lastennetz 2 × 2 m", "box.netz_kg", None),
+    "flex": ("Flexible Transportbox 200 × 60 × 60 cm", "box.flex_kg", "box.flex_laenge_cm"),
+    "gefahrgut": ("Gefahrgutbox (Akkus)", "box.gefahrgut_kg", "box.gefahrgut_laenge_cm"),
+    "bigbag60": ("Big Bag 60 × 60 × 60 cm", "box.bigbag60_kg", 60),
+    "bigbag90": ("Big Bag 90 × 90 × 90 cm", "box.bigbag90_kg", 90),
+    "netz": ("Lastennetz 200 × 200 cm", "box.netz_kg", None),
     "ohne": ("ohne Behälter", None, None),
 }
 ALT = {"grund": "flex", "ring": "flex", "kassette": "gefahrgut"}  # Schlüssel früherer Versionen
@@ -64,9 +64,9 @@ def pruefen(last, p):
         out.append(("warnung", "Kraftstoff (Kl. 3) und lose Akkus (Kl. 9) im selben Flug. "
                                "Laut Tabelle getrennt transportieren"))
     grenze = maxlaenge(last["behaelter"], p)
-    lang = [x["name"] for x in pos if x["laenge_mm"] and x["laenge_mm"] > grenze]
+    lang = [x["name"] for x in pos if x["laenge_cm"] and x["laenge_cm"] > grenze]
     if lang:
-        out.append(("warnung", f"Passt nicht in den Behälter (länger als {de(grenze)} mm): "
+        out.append(("warnung", f"Passt nicht in den Behälter (länger als {de(grenze)} cm): "
                                + ", ".join(lang) + ". Lastennetz wählen"))
     if "9L" in ggs and last["behaelter"] != "gefahrgut":
         out.append(("warnung", "Lose Akkus an Bord: Gefahrgutbox vorgesehen"))
@@ -149,7 +149,7 @@ def packen(positionen, p, erlaubt=("flex", "gefahrgut", "netz")):
     max_tara = max(tara(b, p) for b in erlaubt)
     bins = []  # {behaelter, positionen, klasse, laenge}
     for b in sorted(_bloecke(positionen, cap - max_tara), key=lambda x: -x["kg"] * x["menge"]):
-        laenge = b["laenge_mm"] or 0
+        laenge = b["laenge_cm"] or 0
         kl = "3" if b["gg"] == "3" else ("9L" if b["gg"] == "9L" else "")
         ziel = None
         for bn in bins:

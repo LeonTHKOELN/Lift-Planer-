@@ -18,7 +18,7 @@ Streamlit-App (TH Köln × STIHL, Projekt „Arbeiten in Steillagen“): Lastpla
 Gerätefotos: `assets/geraete/<id>.jpg` (siehe README dort).
 
 ## Daten
-- Behälter: Flexible Transportbox, Gefahrgutbox, Big Bag 60 und 90, Lastennetz 2 × 2 m (Symbole in `ui/icons.py`)
+- Behälter: Flexible Transportbox, Gefahrgutbox, Big Bag 60 und 90, Lastennetz 200 × 200 cm (Symbole in `ui/icons.py`)
 - `data/katalog.csv`, `data/vorlagen.yaml`: aus *Transportbox_Sprint5-6_v4.xlsx*, Blatt Transportszenarien
 - `data/standorte.csv`: Standardeinsätze
 - `config/parameter.yaml`, `config/szenarien.yaml`: alle Rechenwerte

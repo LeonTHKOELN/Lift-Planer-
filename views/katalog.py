@@ -19,11 +19,11 @@ with tab_k:
     rows = [a for a in state.KATALOG.values() if not kat or a["kategorie"] in kat]
     df = pd.DataFrame([{"Kategorie": a["kategorie"], "Artikel": a["name"], "kg": a["gewicht_kg"],
                         "Einheit": a["einheit"], "Gefahrgut": a["gefahrgut_text"],
-                        "Länge mm": a["laenge_mm"], "Energie Wh": a["energie_wh"], "Quelle": a["quelle"],
+                        "Länge cm": a["laenge_cm"], "Energie Wh": a["energie_wh"], "Quelle": a["quelle"],
                         "Hinweis": a["hinweis"]} for a in rows])
     st.dataframe(df, hide_index=True, width="stretch", height=min(38 * (len(df) + 1), 900),
                  column_config={"kg": st.column_config.NumberColumn(format="%.2f"),
-                                "Länge mm": st.column_config.NumberColumn(format="%.0f"),
+                                "Länge cm": st.column_config.NumberColumn(format="%.0f"),
                                 "Energie Wh": st.column_config.NumberColumn(format="%.0f")})
     st.caption(f"{len(state.KATALOG)} Artikel. Kettenöl aus beiden Tabellenzeilen ist zu einem Artikel "
                "zusammengefasst (gleiches Gewicht je Liter).")

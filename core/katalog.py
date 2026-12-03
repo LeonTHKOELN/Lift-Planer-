@@ -27,7 +27,7 @@ def load(path: Path = KATALOG) -> dict:
     with open(path, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             r["gewicht_kg"] = float(r["gewicht_kg"])
-            r["laenge_mm"] = _num(r["laenge_mm"])
+            r["laenge_cm"] = _num(r["laenge_cm"])
             r["energie_wh"] = _num(r["energie_wh"])
             out[r["id"]] = r
     return out
@@ -40,9 +40,9 @@ def load_vorlagen(path: Path = VORLAGEN) -> list:
 def position(art: dict, menge: float) -> dict:
     """Ladeposition aus einem Katalogartikel."""
     return {"artikel": art["id"], "name": art["name"], "einheit": art["einheit"], "kg": art["gewicht_kg"],
-            "menge": menge, "gg": art["gefahrgut"], "laenge_mm": art["laenge_mm"], "wh": art["energie_wh"]}
+            "menge": menge, "gg": art["gefahrgut"], "laenge_cm": art["laenge_cm"], "wh": art["energie_wh"]}
 
 
-def freie_position(name: str, kg: float, menge: float = 1, gg: str = "", laenge_mm=None) -> dict:
+def freie_position(name: str, kg: float, menge: float = 1, gg: str = "", laenge_cm=None) -> dict:
     return {"artikel": "", "name": name, "einheit": "Stk", "kg": float(kg), "menge": menge, "gg": gg,
-            "laenge_mm": laenge_mm, "wh": None}
+            "laenge_cm": laenge_cm, "wh": None}

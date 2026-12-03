@@ -109,8 +109,8 @@ def test_packen_nur_verfuegbare_behaelter():
     assert all(x["behaelter"] == "flex" for x in ohne_netz)
     mit = flm.packen(pos, P, ["flex", "gefahrgut", "netz"])
     behs = {x["behaelter"] for x in mit}
-    assert behs == {"flex", "gefahrgut"}  # Freischneider (1.851 mm) passt in die 2-m-Transportbox
-    # 1.490-mm-Bläser passt nicht in Big Bag 90 → Netz; 695-mm-Schnecke passt in Big Bag 90
+    assert behs == {"flex", "gefahrgut"}  # Freischneider (185,1 cm) passt in die 2-m-Transportbox
+    # 149-cm-Bläser passt nicht in Big Bag 90 → Netz; 69,5-cm-Schnecke passt in Big Bag 90
     bl = flm.packen([katalog.position(KAT["rueckentragbarer_laubblaeser_br_800_c_e"], 1)], P, ["bigbag90", "netz"])
     assert bl[0]["behaelter"] == "netz"
     sn = flm.packen([katalog.position(KAT["bohrschnecke_150_695_mm"], 1)], P, ["bigbag60", "bigbag90", "netz"])

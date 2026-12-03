@@ -16,9 +16,9 @@ R = state.result()
 p = R["p"]
 KAT = state.KATALOG
 BEH = [b for b in flm.BEHAELTER if b != "ohne"]
-BEH_INFO = {"flex": "Standard, auch für lange Geräte bis 2 m", "gefahrgut": "Für lose Akkus (Kl. 9)",
+BEH_INFO = {"flex": "Standard, auch für lange Geräte bis 200 cm", "gefahrgut": "Für lose Akkus (Kl. 9)",
             "bigbag60": "Leicht, Teile bis 60 cm", "bigbag90": "Leicht, Teile bis 90 cm",
-            "netz": "Für sperrige Lasten über 2 m"}
+            "netz": "Für sperrige Lasten über 200 cm"}
 
 
 def menge_txt(n):
@@ -39,8 +39,8 @@ def karte(a, key):
     with st.container(border=True):
         st.markdown(geraete.bild(a["id"], a["kategorie"], 118), unsafe_allow_html=True)
         gg = (f"<span class='sh-gg'>{katalog.GG_TEXT[a['gefahrgut']]}</span>" if a["gefahrgut"] else "")
-        lang = (f"<span class='sh-gg' style='background:#EFEDEA;color:#1A1A1A'>Langgut {de(a['laenge_mm'])} mm</span>"
-                if a["laenge_mm"] and a["laenge_mm"] > flm.maxlaenge("flex", p) else "")
+        lang = (f"<span class='sh-gg' style='background:#EFEDEA;color:#1A1A1A'>Länge {de(a['laenge_cm'])} cm</span>"
+                if a["laenge_cm"] and a["laenge_cm"] > flm.maxlaenge("flex", p) else "")
         st.markdown(f"<div class='sh-name'>{html.escape(a['name'])}</div>"
                     f"<div class='sh-kg'>{de(a['gewicht_kg'], 2)} kg <span>je {a['einheit']}</span></div>"
                     f"<div class='sh-tags'>{gg}{lang}&nbsp;</div>", unsafe_allow_html=True)
