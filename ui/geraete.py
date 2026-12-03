@@ -1,6 +1,6 @@
 """Geräteauswahl mit Bild: Liste aller Katalogartikel, hinzufügen mit ＋.
 
-Fotos: assets/geraete/<id>.jpg|png|webp. Fehlt ein Foto, erscheint ein Symbol der Kategorie.
+Bild: Foto aus assets/geraete/<id>.jpg|png|webp, sonst eigenes Symbol (ui/icons.py), sonst Symbol der Kategorie.
 """
 import base64
 import html
@@ -11,7 +11,7 @@ import streamlit as st
 from core import fluege as flm
 from core import katalog
 from core.fmt import de
-from ui import state
+from ui import icons, state
 
 S = state.S
 FOTOS = Path(__file__).resolve().parent.parent / "assets" / "geraete"
@@ -52,8 +52,9 @@ def bild(aid, kategorie, px=88):
     if src:
         inner = f'<img src="{src}" style="max-width:100%;max-height:100%;object-fit:contain">'
     else:
-        inner = (f'<svg viewBox="0 0 64 64" width="{int(px * .62)}" height="{int(px * .62)}">'
-                 f'{_ICON.get(kategorie, _ICON["frei"])}</svg>')
+        inner = icons.svg(aid, int(px * .72)) or (
+            f'<svg viewBox="0 0 64 64" width="{int(px * .62)}" height="{int(px * .62)}">'
+            f'{_ICON.get(kategorie, _ICON["frei"])}</svg>')
     return (f'<div style="height:{px}px;display:flex;align-items:center;justify-content:center;background:#F6F5F3;'
             f'border-radius:8px">{inner}</div>')
 

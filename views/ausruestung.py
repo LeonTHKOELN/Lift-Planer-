@@ -83,7 +83,7 @@ st.markdown("""<style>
  font-weight:600;margin-right:4px}
 .sh-n{text-align:center;font-weight:700}
 .sh-row{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;padding:5px 0;border-bottom:1px solid #EFEDEA}
-.sh-row span:last-child{white-space:nowrap;font-weight:600}
+.sh-row .kg{white-space:nowrap;font-weight:600}
 .sh-sum{display:flex;justify-content:space-between;font-size:.9rem;padding:4px 0}
 </style>""", unsafe_allow_html=True)
 
@@ -141,15 +141,17 @@ with rechts:
         rows = []
         for aid, n in S.warenkorb.items():
             a = KAT[aid]
-            rows.append(f"<div class='sh-row'><span>{menge_txt(n)} {a['einheit']} × {html.escape(a['name'])}</span>"
-                        f"<span>{de(a['gewicht_kg'] * n, 1)} kg</span></div>")
+            rows.append(f"<div class='sh-row'><span style='display:flex;gap:8px;align-items:center'>"
+                        f"<span style='flex:0 0 34px'>{geraete.bild(aid, a['kategorie'], 34)}</span>"
+                        f"<span>{menge_txt(n)} {a['einheit']} × {html.escape(a['name'])}</span></span>"
+                        f"<span class='kg'>{de(a['gewicht_kg'] * n, 1)} kg</span></div>")
         st.markdown("".join(rows) or "<div style='color:#5E5E5E;font-size:.85rem'>Noch leer.</div>",
                     unsafe_allow_html=True)
         for i, e in enumerate(S.eigene):
             c1, c2 = st.columns([5, 1], vertical_alignment="center")
             c1.markdown(f"<div class='sh-row'><span>{menge_txt(e['menge'])} × {html.escape(e['name'])}"
                         f"{' · nur runter' if e['richtung'] == 'runter' else ''}</span>"
-                        f"<span>{de(e['kg'] * e['menge'], 1)} kg</span></div>", unsafe_allow_html=True)
+                        f"<span class='kg'>{de(e['kg'] * e['menge'], 1)} kg</span></div>", unsafe_allow_html=True)
             c2.button("✕", key=f"eig_del_{i}", on_click=state.eigene_loeschen, args=(i,), help="Entfernen")
         hoch, runter_nur = state.korb_positionen()
         kg_h = sum(x["kg"] * x["menge"] for x in hoch)
