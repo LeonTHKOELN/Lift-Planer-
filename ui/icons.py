@@ -183,6 +183,13 @@ def _helm():
             f'<path d="M24 47v10M28 47v10M32 47v10M36 47v10M40 47v10" stroke="{G}" stroke-width="1"/>')
 
 
+def _gehoer():
+    return (f'<path d="M14 34a18 18 0 0 1 36 0" fill="none" stroke="{D}" stroke-width="5" stroke-linecap="round"/>'
+            f'<rect x="6" y="30" width="16" height="24" rx="7" fill="{O}"/><rect x="42" y="30" width="16" height="24" '
+            f'rx="7" fill="{O}"/><rect x="18" y="35" width="5" height="14" rx="2" fill="{D}"/>'
+            f'<rect x="41" y="35" width="5" height="14" rx="2" fill="{D}"/>')
+
+
 def _hose():
     return (f'<path d="M18 8h28l4 48H36l-4-30-4 30H14z" fill="{O}"/><path d="M18 8h28v6H18z" fill="{D}"/>'
             f'<path d="M20 24l6 4M44 24l-6 4" stroke="{D}" stroke-width="2" opacity=".5"/>'
@@ -261,6 +268,7 @@ ICONS = {
     "bohrschnecke_150_695_mm": _schnecke(32, 6, 60, 12),
     "schneidwerkzeug_und_schutz_fr_410": _blatt(schutz=True),
     "schutzhelm": _helm(),
+    "gehoerschutz": _gehoer(),
     "schnittschutzhose": _hose(),
     "schnittschutzstiefel": _stiefel(),
     "schutzhandschuhe": _handschuhe(),
