@@ -131,3 +131,4 @@ def test_dunkel_nicht_im_flugfenster():
     std = [{"stunde": h, "wind_hoehe": 3, "boe": 4, "wind10": 3, "regen_mm": 0, "regen_pct": 0, "temp": 5,
             "code": 0, "hell": max(0.0, min(h + 1, 16.6) - max(h, 7.9))} for h in range(6, 21)]
     assert wetter.flugfenster(std, P) == [(8, 17)]
+

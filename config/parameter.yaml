@@ -159,6 +159,20 @@ gruppen:
     status: Annahme
     quelle: Platzhalter, Gewicht wiegen
     kommentar: Für Langgut, keine Längenbegrenzung
+- id: rueck
+  titel: Rücktransport
+  beschreibung: Was am Ende des Einsatzes wieder ins Tal fliegt.
+  parameter:
+  - key: rueck.betriebsstoff_rest_pct
+    label: Restmenge Betriebsstoffe beim Rückflug
+    einheit: '%'
+    wert: 50
+    min: 0
+    max: 100
+    step: 5
+    status: Annahme
+    quelle: Vorgabe Team
+    kommentar: Gemisch, Kraftstoff im Tank und Kettenöl. Leere Kanister fliegen voll gewichtet zurück
 - id: profil
   titel: Flugprofil
   beschreibung: Raster der Höhenabfrage und zulässiger Höhenkorridor über Grund.

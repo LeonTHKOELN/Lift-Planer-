@@ -166,7 +166,9 @@ with rechts:
                     f"{', '.join(flm.BEHAELTER[b][0] for b in S.behaelter_ok) or 'keine'}"
                     f"</b></div>", unsafe_allow_html=True)
         S.sh_rueck = S.rueck
-        st.toggle("Am Ende alles wieder runterfliegen", key="sh_rueck", on_change=rueck)
+        st.toggle("Am Ende alles wieder runterfliegen", key="sh_rueck", on_change=rueck,
+                  help=f"Betriebsstoffe fliegen mit {de(p['rueck.betriebsstoff_rest_pct'])} % zurück, der Rest ist "
+                       "verbraucht (änderbar unter Annahmen & Parameter › Rücktransport)")
         fl = R["fl"]
         n_h = sum(1 for f in fl if f["modus"] == "hoch")
         n_r = sum(1 for f in fl if f["modus"] == "runter")

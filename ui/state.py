@@ -225,7 +225,12 @@ def fluege_erzeugen():
         f["hoch"] = copy.deepcopy(last)
         neu.append(f)
     if S.rueck:
-        for last in lasten_hoch:
+        # Rücktransport: Betriebsstoffe (Liter-Positionen) zum Teil verbraucht, Rest neu auf Flüge verteilen
+        rest = p["rueck.betriebsstoff_rest_pct"] / 100
+        zurueck = [dict(x, menge=round(x["menge"] * rest, 3))
+                   if x["einheit"] == "l" and KATALOG.get(x["artikel"], {}).get("kategorie") == "Betriebsstoffe"
+                   else dict(x) for x in hoch]
+        for last in flm.packen([x for x in zurueck if x["menge"] > 0], p, erlaubt):
             f = neuer_flug(1, "runter")
             f["runter"] = copy.deepcopy(last)
             neu.append(f)
