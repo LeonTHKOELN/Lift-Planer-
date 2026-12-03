@@ -198,13 +198,13 @@ gruppen:
   - key: sicht.ziel_agl_m
     label: Höhe der Drohne über dem Einsatzort
     einheit: m
-    wert: 10
+    wert: 30
     min: 0
     max: 120
     step: 1
     status: Annahme
     quelle: Vorgabe Team
-    kommentar: Absetzhöhe der Last
+    kommentar: Drohne schwebt über der Last, 30 m Seil
 - id: personal
   titel: Personal
   beschreibung: Eigene Crew. Die Kalkulation auf Folie 14 rechnet ohne Personal, deshalb standardmäßig aus.
