@@ -183,6 +183,33 @@ def _helm():
             f'<path d="M24 47v10M28 47v10M32 47v10M36 47v10M40 47v10" stroke="{G}" stroke-width="1"/>')
 
 
+def _hose():
+    return (f'<path d="M18 8h28l4 48H36l-4-30-4 30H14z" fill="{O}"/><path d="M18 8h28v6H18z" fill="{D}"/>'
+            f'<path d="M20 24l6 4M44 24l-6 4" stroke="{D}" stroke-width="2" opacity=".5"/>'
+            f'<path d="M15 46h12M37 46h12" stroke="{W}" stroke-width="3" opacity=".7"/>')
+
+
+def _stiefel():
+    def s(x):
+        return (f'<path d="M{x} 10h12v32l12 6v8H{x}z" fill="{D}"/><path d="M{x} 18h12v6H{x}z" fill="{O}"/>'
+                f'<path d="M{x} 52h24" stroke="{G}" stroke-width="3"/>')
+    return s(6) + s(30).replace(f'fill="{D}"', f'fill="{D}" opacity=".8"', 1)
+
+
+def _handschuhe():
+    def h(x, flip=""):
+        return (f'<g {flip}><path d="M{x} 30v-14a3 3 0 0 1 6 0v10v-14a3 3 0 0 1 6 0v14v-12a3 3 0 0 1 6 0v14v-8a3 3 0 0 1 '
+                f'6 0v18c0 8-6 14-13 14s-11-6-11-14z" fill="{O}"/><rect x="{x}" y="48" width="24" height="8" rx="2" '
+                f'fill="{D}"/></g>')
+    return h(6) + h(34).replace(f'fill="{O}"', f'fill="{O}" opacity=".75"', 1)
+
+
+def _jacke():
+    return (f'<path d="M22 8l10 6 10-6 14 8 4 18-8 2-2-10v32H14V26l-2 10-8-2 4-18z" fill="{O}"/>'
+            f'<path d="M32 14v42" stroke="{D}" stroke-width="2"/><path d="M14 38h36M14 46h36" stroke="{L}" '
+            f'stroke-width="3"/><path d="M26 8l6 8 6-8" fill="none" stroke="{D}" stroke-width="2"/>')
+
+
 def _verpflegung():
     return (f'<path d="M14 18h10v6l3 4v26H11V28l3-4z" fill="{B}"/><rect x="15" y="12" width="8" height="6" rx="1" '
             f'fill="{D}"/><rect x="13" y="34" width="12" height="10" fill="{W}" opacity=".45"/>'
@@ -234,6 +261,10 @@ ICONS = {
     "bohrschnecke_150_695_mm": _schnecke(32, 6, 60, 12),
     "schneidwerkzeug_und_schutz_fr_410": _blatt(schutz=True),
     "schutzhelm": _helm(),
+    "schnittschutzhose": _hose(),
+    "schnittschutzstiefel": _stiefel(),
+    "schutzhandschuhe": _handschuhe(),
+    "forstjacke": _jacke(),
     "erste_hilfe_set": _erstehilfe(),
     "wasser_und_verpflegung": _verpflegung(),
     # Behälter
