@@ -12,7 +12,7 @@ R = state.result()
 P, p, SI = R["P"], R["p"], R["sicht"]
 
 page_head(PATH, "Flugweg", f"Von {S.w_start_name} ({de(P['start_alt'])} m) zu {S.w_einsatz} ({de(P['ziel_alt'])} m).")
-kpis([kpi_html("Entfernung", de(P["dist"] / 1000, 2), "km", "Luftlinie", accent=True),
+kpis([kpi_html("Entfernung", de(P["flight_len"] / 1000, 2), "km", "Flugstrecke je Richtung", accent=True),
       kpi_html("Höhenunterschied", ("+" if P["dh"] >= 0 else "−") + de(abs(P["dh"])), "m"),
       kpi_html("Flugzeit", de(P["out_min"] + P["back_min"], 1), "min", "hin und zurück, ohne Bodenzeit")])
 st.write("")
@@ -20,13 +20,13 @@ st.write("")
 # ---------- Hinweis Sichtflug ----------
 grenze = de(p["sicht.max_km"], 1)
 if SI["status"] == "ok":
-    note(f"<b>Sichtflug möglich.</b> Unter {grenze} km und keine Erhebung zwischen Pilot und Drohne "
+    note(f"<b>Sichtflug möglich.</b> Flugstrecke unter {grenze} km und keine Erhebung zwischen Pilot und Drohne "
          f"(mindestens {de(SI['min_abstand'])} m Luft unter der Sichtlinie).", icon="✓")
 elif SI["status"] == "verdeckt":
     note(f"<b>Sicht verdeckt.</b> Bei {de(SI['engstelle_km'], 2)} km liegt das Gelände {de(-SI['min_abstand'])} m "
          "über der Sichtlinie. Luftraumbeobachter am Einsatzort einplanen.", warn=True, icon="!")
 else:
-    note(f"<b>Über {grenze} km.</b> Sichtflug nach Teamregel nicht vorgesehen"
+    note(f"<b>Flugstrecke über {grenze} km.</b> Sichtflug nach Teamregel nicht vorgesehen"
          + (", die Sichtlinie selbst ist frei." if SI["frei"] else ", zudem verdeckt Gelände die Sichtlinie."),
          warn=True, icon="!")
 if not P["real"]:

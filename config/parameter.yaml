@@ -184,7 +184,7 @@ gruppen:
     step: 0.1
     status: Annahme
     quelle: Vorgabe Team
-    kommentar: Luftlinie Landeplatz bis Einsatzort
+    kommentar: Flugstrecke Landeplatz bis Einsatzort (inkl. Steigen)
   - key: sicht.augenhoehe_m
     label: Augenhöhe Pilot über Grund
     einheit: m
@@ -203,7 +203,7 @@ gruppen:
     max: 120
     step: 1
     status: Annahme
-    quelle: Vorgabe Team
+    quelle: Vorgabe Team (30 m Seil)
     kommentar: Drohne schwebt über der Last, 30 m Seil
 - id: personal
   titel: Personal
